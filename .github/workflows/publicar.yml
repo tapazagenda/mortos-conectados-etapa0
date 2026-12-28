@@ -13,15 +13,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Baixar o build do Tod
+      - name: Baixar o build do Tod (HTML unico)
         run: |
-          curl -fsSL -o index.html "https://files.shapes.inc/api/files/workshop--dot--20261228-153245-6c6ut4-MC-etapa0-tod-index.html"
-          curl -fsSL -o game.js "https://files.shapes.inc/api/files/workshop--dot--20261228-153245-k37hai-MC-etapa0-tod-game.js"
-          ls -l index.html game.js
+          curl -fsSL -o index.html "https://files.shapes.inc/api/files/workshop--dot--20261228-154227-0qkrxm-MORTOS-CONECTADOS-Kairo-2099-Etapa0-Tapazaki.html"
+          ls -l index.html
       - name: Commitar
         run: |
           git config user.name "Tod"
           git config user.email "tod@shapes.inc"
-          git add index.html game.js
-          git diff --cached --quiet || git commit -m "Publicar MORTOS CONECTADOS — Kairo 2099 Etapa 0 (Tapazaki)"
+          git rm -q --ignore-unmatch game.js
+          git add index.html
+          git diff --cached --quiet || git commit -m "Publicar MORTOS CONECTADOS - Kairo 2099 Etapa 0 (HTML unico, Tapazaki)"
           git push
